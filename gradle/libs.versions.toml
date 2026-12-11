@@ -13,6 +13,8 @@ hiltCommon = "1.3.0"
 asyncLib = "1.0.0"
 firebaseAppdistributionGradle = "5.2.1"
 material3 = "1.4.0"
+constraintlayout = "2.2.0"
+material = "1.12.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -34,6 +36,8 @@ androidx-hilt-common = { group = "androidx.hilt", name = "hilt-common", version.
 minha-lib = { group = "com.exemplo", name = "async-lib", version.ref = "asyncLib"}
 firebase-appdistribution-gradle = { group = "com.google.firebase", name = "firebase-appdistribution-gradle", version.ref = "firebaseAppdistributionGradle" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

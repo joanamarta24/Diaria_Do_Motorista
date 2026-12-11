@@ -44,7 +44,10 @@ android {
 }
 
 dependencies {
-    implementation("com.og.encryptedsharedpreferences:encryptedsharedpreferences:1.0.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.7.0") // ou versão mais recente
+    implementation ("androidx.core:core-splashscreen:1.0.0-beta02")
+
+    implementation("androidx.security:security-crypto:1.0.0")
     implementation("androidx.security:security-crypto:1.1.0-alpha06")
     implementation("androidx.datastore:datastore-preferences:1.1.0")
     // Preference (para SharedPreferences)
@@ -54,17 +57,16 @@ dependencies {
 
     // Biometria
     implementation("androidx.biometric:biometric:1.2.0-alpha05")
-// Security (para EncryptedSharedPreferences)
+
+    // Security (para EncryptedSharedPreferences)
     implementation("androidx.security:security-crypto:1.1.0-alpha06")
 
 
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
     implementation("androidx.lifecycle:lifecycle-runtime-compose")
-    implementation(platform("androidx.compose:compose-bom:2024.02.00"))
+    implementation(platform(libs.androidx.compose.bom))
     implementation("com.github.binodnme:date-converter:1.0")
 
     // Compose
-    implementation(platform("androidx.compose:compose-bom:2024.10.00"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
@@ -85,7 +87,6 @@ dependencies {
     // Room
     implementation("androidx.room:room-runtime:2.6.1")
     implementation("androidx.room:room-ktx:2.6.1")
-    implementation("androidx.room:room-compiler:2.6.1")
 
     // Retrofit
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
@@ -123,9 +124,10 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.adapters)
+    implementation(libs.androidx.constraintlayout)
+    implementation(libs.material)
     implementation(libs.androidx.hilt.common)
     implementation(libs.firebase.appdistribution.gradle)
-    implementation(libs.androidx.compose.material3)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

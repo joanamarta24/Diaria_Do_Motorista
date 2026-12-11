@@ -11,6 +11,8 @@ enum class SyncStatus {
     RETRYING,     // Tentando novamente
     OFFLINE,      // Offline - não sincronizado
     DELETED;      // Marcado para exclusão
+    // Erro genérico
+
 
 
     companion object {

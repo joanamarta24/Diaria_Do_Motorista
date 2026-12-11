@@ -11,9 +11,9 @@ import com.example.diaria_do_motorista.data.db.entity.DiariaEntity
 import com.example.diaria_do_motorista.data.db.entity.TransportadoraEntity
 import com.example.diaria_do_motorista.data.db.entity.UsuarioEntity
 import com.github.binodnme.dateconverter.converter.DateConverter
-import com.example.diaria_do_motorista.data.db.TipoUsuarioConverter
-import com.example.diaria_do_motorista.data.db.TipoVeiculoConverter
-import com.example.diaria_do_motorista.data.db.SyncStatusConverter
+import com.example.diaria_do_motorista.data.db.converter.SyncStatusConverter
+import com.example.diaria_do_motorista.data.db.db.TipoUsuarioConverter
+import com.example.diaria_do_motorista.data.db.db.TipoVeiculoConverter
 
 @Database(
     entities = [

@@ -15,4 +15,5 @@ class Converters {
     fun dateToTimestamp(date: LocalDateTime?): Long? {
         return date?.toEpochSecond(ZoneOffset.UTC)
     }
+
 }

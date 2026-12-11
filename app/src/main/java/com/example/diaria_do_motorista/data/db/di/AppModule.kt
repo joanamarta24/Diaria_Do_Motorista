@@ -11,8 +11,8 @@ import com.example.diaria_do_motorista.data.db.repository.AuthRepository
 import com.example.diaria_do_motorista.data.db.repository.DiariaRepository
 import com.example.diaria_do_motorista.data.db.repository.UsuarioRepository
 import com.example.diaria_do_motorista.data.db.session.AuthStateViewModel
-import com.example.diaria_do_motorista.ui.theme.feature.login.home.HomeViewModel
-import com.example.diaria_do_motorista.ui.theme.feature.login.login.LoginViewModel
+import com.example.diaria_do_motorista.ui.theme.feature.feature.home.HomeViewModel
+import com.example.diaria_do_motorista.ui.theme.feature.feature.login.LoginViewModel
 import com.seuapp.data.local.AppDatabase
 import dagger.Module
 import dagger.Provides

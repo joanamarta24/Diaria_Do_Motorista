@@ -1,4 +1,4 @@
-package com.seuapp.database.impl
+package com.diaria_do_motorista.database.impl
 
 import androidx.room.Dao
 import androidx.room.Insert
@@ -60,7 +60,7 @@ abstract class TransportadoraDaoImpl : TransportadoraDao {
         AND (:ativo IS NULL OR ativo = :ativo)
         ORDER BY nome
     """)
-    abstract override suspend fun listarPorFiltro(
+    abstract suspend fun listarPorFiltro(
         nome: String?,
         status: TransportadoraStatus?,
         ativo: Boolean?
@@ -153,8 +153,10 @@ abstract class TransportadoraDaoImpl : TransportadoraDao {
         ativo: Boolean?
     ): List<Transportadora>
 
-    @Insert(onConflict = OnConflictStrategy.ABORT)
-    abstract override suspend fun salvarTodos(transportadoras: List<Transportadora>): List<Long>
+
+    abstract class TransportadoraRepository {
+        abstract suspend fun salvarTodos(transportadoras: List<Transportadora>): List<Long>
+    }
 
     @Query("""
         UPDATE transportadoras 
