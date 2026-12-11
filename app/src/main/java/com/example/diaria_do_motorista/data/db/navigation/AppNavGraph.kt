@@ -1,6 +1,8 @@
 package com.example.diaria_do_motorista.data.db.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState // IMPORTANTE: Faltava este import
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
@@ -17,6 +19,9 @@ import com.example.diaria_do_motorista.ui.theme.feature.feature.relatorio.Relato
 import com.example.diaria_do_motorista.ui.theme.feature.feature.usuario.edit.UsuarioEditScreen
 import com.example.diaria_do_motorista.ui.theme.feature.feature.usuario.list.UsuarioEditViewModel
 import com.example.diaria_do_motorista.ui.theme.feature.feature.usuario.list.UsuariosListScreen
+// IMPORT DA SUA TELA DE TRANSPORTADORA E VIEWMODEL
+import com.example.diaria_do_motorista.ui.theme.feature.feature.transportadora.TransportadoraRoute
+import com.example.diaria_do_motorista.ui.theme.feature.feature.transportadora.TransportadoraViewModel
 
 @Composable
 fun AppNavGraph(
@@ -34,7 +39,7 @@ fun AppNavGraph(
         composable(Routes.Login.route) {
             val viewModel: LoginViewModel = hiltViewModel()
             LoginScreen(
-                viewModel: viewModel,
+                viewModel = viewModel,
                 onLoginSuccess = { usuario ->
                     authStateViewModel.setUser(usuario)
                     navController.navigate(Routes.Home.route) {
@@ -44,6 +49,7 @@ fun AppNavGraph(
                 onNavigateToRegister = { /* Navegar para tela de registro */ }
             )
         }
+
         //HOME
         composable(Routes.Home.route) {
             val viewModel: HomeViewModel = hiltViewModel()
@@ -61,6 +67,19 @@ fun AppNavGraph(
                 }
             )
         }
+
+        // TELA DE TRANSPORTADORAS (ADICIONADA AQUI)
+        composable(Routes.Transportadoras.route) {
+            // Como a sua tela usa viewModel(), mas o projeto usa Hilt (hiltViewModel()),
+            // o ideal é que o TransportadoraViewModel tenha @HiltViewModel e @Inject constructor
+            val viewModel: TransportadoraViewModel = hiltViewModel()
+
+            TransportadoraRoute(
+                viewModel = viewModel,
+                onVoltar = { navController.popBackStack() }
+            )
+        }
+
         //Usuário List
         composable(Routes.UsuariosList.route) {
             val viewModel: UsuariosListViewModel = hiltViewModel()
@@ -74,6 +93,7 @@ fun AppNavGraph(
                 }
             )
         }
+
         // Usuário Edit
         composable(
             route = Routes.UsuarioEdit.route,
@@ -92,10 +112,8 @@ fun AppNavGraph(
             val viewModel: RelatorioViewModel = hiltViewModel()
             RelatorioScreen(
                 viewModel = viewModel,
-                modifier = TODO()
+                modifier = Modifier // Troquei o TODO() por Modifier para não crashar
             )
         }
     }
 }
-
-
